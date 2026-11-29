@@ -13,7 +13,7 @@ function App() {
 const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    fetch("http://localhost:8080/api/quiz")
+    fetch("https://timed-quiz-backend.onrender.com/api/quiz")
       .then((response) => {
         if (!response.ok) {
           throw new Error("Failed to fetch quiz questions");
@@ -38,7 +38,7 @@ const submitQuiz = async () => {
 
   try {
     const response = await fetch(
-      "http://localhost:8080/api/quiz/submit",
+      "https://timed-quiz-backend.onrender.com/api/quiz/submit",
       {
         method: "POST",
         headers: {
@@ -73,7 +73,7 @@ const startNewQuiz = async () => {
   setSubmitted(false);
 
   try {
-    const response = await fetch("http://localhost:8080/api/quiz");
+    const response = await fetch("https://timed-quiz-backend.onrender.com/api/quiz");
 
     if (!response.ok) {
       throw new Error("Failed to fetch new quiz questions");
