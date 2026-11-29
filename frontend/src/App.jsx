@@ -1,6 +1,6 @@
 import "./App.css";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 function App() {
   const [questions, setQuestions] = useState([]);
@@ -11,6 +11,7 @@ function App() {
   const [timeLeft, setTimeLeft] = useState(120);
   const [result, setResult] = useState(null);
 const [submitted, setSubmitted] = useState(false);
+const submissionStarted = useRef(false);
 
   useEffect(() => {
     fetch("https://timed-quiz-backend.onrender.com/api/quiz")
@@ -32,8 +33,9 @@ const [submitted, setSubmitted] = useState(false);
 
 
 const submitQuiz = async () => {
-  if (submitted) return;
+  if (submissionStarted.current) return;
 
+  submissionStarted.current = true;
   setSubmitted(true);
 
   try {
@@ -51,18 +53,22 @@ const submitQuiz = async () => {
     );
 
     if (!response.ok) {
-      throw new Error("Failed to submit quiz");
+      const errorMessage = await response.text();
+      throw new Error(`Submission failed: ${response.status} ${errorMessage}`);
     }
 
     const data = await response.json();
     setResult(data);
   } catch (error) {
     console.error(error);
+    submissionStarted.current = false;
     setSubmitted(false);
   }
 };
 
 const startNewQuiz = async () => {
+  submissionStarted.current = false;
+
   setLoading(true);
   setError("");
   setQuestions([]);
@@ -73,8 +79,9 @@ const startNewQuiz = async () => {
   setSubmitted(false);
 
   try {
-    const response = await fetch("https://timed-quiz-backend.onrender.com/api/quiz");
-
+const response = await fetch(
+  "https://timed-quiz-backend.onrender.com/api/quiz"
+);
     if (!response.ok) {
       throw new Error("Failed to fetch new quiz questions");
     }
