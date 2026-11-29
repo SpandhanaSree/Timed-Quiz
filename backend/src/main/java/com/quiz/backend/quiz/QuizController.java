@@ -9,8 +9,10 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
-
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+        "http://localhost:5173",
+        "https://time-quiz-zeta.vercel.app"
+})
 @RestController
 @RequestMapping("/api/quiz")
 public class QuizController {
